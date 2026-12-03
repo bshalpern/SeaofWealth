@@ -227,6 +227,8 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .event-table td:nth-child(4) { width: 35%; }
 .event-table th:last-child,
 .event-table td:last-child { width: 13%; text-align: right; }
+.event-details { min-width: 0; }
+.event-time { display: block; }
 .event-rsvp { display: inline-flex; align-items: center; gap: 0.35rem; color: var(--deep); font-weight: 700; text-underline-offset: 0.25rem; }
 .event-rsvp-pending { color: var(--slate); font-size: 0.86rem; font-weight: 700; white-space: nowrap; }
 

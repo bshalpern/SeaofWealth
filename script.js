@@ -27,13 +27,19 @@
     const formatEventDate = (date) => new Intl.DateTimeFormat("en-US", {
       month: "long", day: "numeric"
     }).format(new Date(`${date}T12:00:00`));
+    // Keep all description lines together (including co-hosts on phones), then time last.
+    const formatEventDetails = (event) => {
+      const details = event.details || "Details to come";
+      const time = (event.time || "").trim();
+      return `<div class="event-details"><div>${details}</div>${time ? `<div class="event-time">${time}</div>` : ""}</div>`;
+    };
     const rows = [...content.events].sort((a, b) => a.date.localeCompare(b.date)).map((event) => {
       const eventName = event.event || event.note || event.venue || "Event details to come";
       const location = event.location || event.city || event.venue || "Location to come";
       const rsvp = event.url
         ? `<a class="event-rsvp" href="${event.url}" target="_blank" rel="noreferrer">RSVP <span aria-hidden="true">↗</span></a>`
         : `<span class="event-rsvp-pending">Link forthcoming</span>`;
-      return `<tr><td data-label="Location">${location}</td><td data-label="Date"><time datetime="${event.date}">${formatEventDate(event.date)}</time></td><td data-label="Event">${eventName}</td><td data-label="Details">${event.details || "Details to come"}</td><td data-label="RSVP">${rsvp}</td></tr>`;
+      return `<tr><td data-label="Location">${location}</td><td data-label="Date"><time datetime="${event.date}">${formatEventDate(event.date)}</time></td><td data-label="Event">${eventName}</td><td data-label="Details">${formatEventDetails(event)}</td><td data-label="RSVP">${rsvp}</td></tr>`;
     }).join("");
 
     container.innerHTML = `
