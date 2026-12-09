@@ -37,7 +37,7 @@
       const eventName = event.event || event.note || event.venue || "Event details to come";
       const location = event.location || event.city || event.venue || "Location to come";
       const rsvp = event.url
-        ? `<a class="event-rsvp" href="${event.url}" target="_blank" rel="noreferrer">RSVP <span aria-hidden="true">↗</span></a>`
+        ? `<a class="event-rsvp" href="${event.url}" target="_blank" rel="noreferrer">${event.rsvpLabel || "RSVP"} <span aria-hidden="true">↗</span></a>`
         : `<span class="event-rsvp-pending">Link forthcoming</span>`;
       return `<tr><td data-label="Location">${location}</td><td data-label="Date"><time datetime="${event.date}">${formatEventDate(event.date)}</time></td><td data-label="Event">${eventName}</td><td data-label="Details">${formatEventDetails(event)}</td><td data-label="RSVP">${rsvp}</td></tr>`;
     }).join("");

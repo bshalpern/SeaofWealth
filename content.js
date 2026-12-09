@@ -20,12 +20,11 @@ window.SEA_OF_WEALTH = {
     { date: "2027-03-13", event: "Tucson Festival of Books", location: "Tucson, AZ", details: "Invited Speaker", url: "" },
     { date: "2027-03-18", event: "Godmothers Bookstore", location: "Summerland, CA", details: "In Conversation", url: "" },
     { date: "2027-04-13", event: "CEC Hub", location: "Santa Barbara, CA", details: "Public talk", url: "" },
-    { date: "2027-04-20", event: "UGA", location: "Athens, GA", details: "Public talk", url: "" },
-    { date: "2027-04-21", event: "Politics & Prose on the Wharf", location: "Washington, DC", details: "In Conversation with…", time: "7pm ET", url: "" },
-    { date: "2027-04-22", event: "Duke", location: "Durham, NC", details: "Public talk", url: "" },
+    { date: "2027-04-22", event: "UGA", location: "Athens, GA", details: "Public talk", url: "" },
+    { date: "2027-04-21", event: "Politics & Prose on the Wharf", location: "Washington, DC", details: "In Conversation", time: "7pm ET", url: "https://politics-prose.com/ben-halpern-042127", rsvpLabel: "Further details" },
+    { date: "2027-04-20", event: "Duke", location: "Durham, NC", details: "Public talk", url: "" },
     { date: "2027-05-11", event: "Science and Society", location: "Lewes, DE", details: "Virtual talk", time: "5pm ET", url: "" },
-    { date: "2027-06-06", event: "Town Hall", location: "Seattle, WA", details: "In discussion with Sally Jewel<br>co-hosted by SeaGrant, UW's Earthlab, and the School of Marine and Environmental Affairs", url: "" },
-    { date: "2027-06-08", event: "Bookstore", location: "Olympia, WA", details: "Public talk", url: "" },
+    { date: "2027-06-06", event: "Town Hall", location: "Seattle, WA", details: "In Conversation<br>co-hosted by SeaGrant, UW's Earthlab, and the School of Marine and Environmental Affairs", url: "" },
     { date: "2027-06-09", event: "Science on Tap", location: "Portland, OR", details: "Talk and lively pop quiz", time: "6-8pm PT", url: "" }
   ],
 
