@@ -230,7 +230,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .event-details { min-width: 0; }
 .event-time { display: block; }
 .event-rsvp { display: inline-flex; align-items: center; gap: 0.35rem; color: var(--deep); font-weight: 700; text-underline-offset: 0.25rem; }
-.event-rsvp-custom { font-size: 0.8rem; font-weight: 400; white-space: nowrap; }
+.event-rsvp-custom { font-size: calc(0.8rem + 1pt); font-weight: 400; white-space: nowrap; }
 .event-rsvp-pending { color: var(--slate); font-size: 0.86rem; font-weight: 700; white-space: nowrap; }
 
 .press { color: var(--white); background: var(--navy); }
