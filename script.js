@@ -29,7 +29,11 @@
     }).format(new Date(`${date}T12:00:00`));
     // Keep all description lines together (including co-hosts on phones), then time last.
     const formatEventDetails = (event) => {
-      const details = event.details || "Details to come";
+      // Normalize inline cohosting copy as well as existing authored <br> lines.
+      // Preserve supplied words; remove only a separator comma/space at the break.
+      const details = (event.details || "Details to come").replace(
+        /(?:\s*<br\s*\/?>(?:\s*)|,?\s+)(?=co[ -]?host(?:ed|ing|s)?\b)/gi, "<br>"
+      );
       const time = (event.time || "").trim();
       return `<div class="event-details"><div>${details}</div>${time ? `<div class="event-time">${time}</div>` : ""}</div>`;
     };
