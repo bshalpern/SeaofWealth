@@ -34,8 +34,8 @@
       const details = (event.details || "Details to come").replace(
         /(?:\s*<br\s*\/?>(?:\s*)|,?\s+)(?=co[ -]?host(?:ed|ing|s)?\b)/gi, "<br>"
       );
-      const time = (event.time || "").trim();
-      return `<div class="event-details"><div>${details}</div>${time ? `<div class="event-time">${time}</div>` : ""}</div>`;
+      const times = (event.times || [event.time || ""]).map((time) => time.trim()).filter(Boolean);
+      return `<div class="event-details"><div>${details}</div>${times.map((time) => `<div class="event-time">${time}</div>`).join("")}</div>`;
     };
     const rows = [...content.events].sort((a, b) => a.date.localeCompare(b.date)).map((event) => {
       const eventName = event.event || event.note || event.venue || "Event details to come";
@@ -43,7 +43,7 @@
       const rsvp = event.url
         ? `<a class="event-rsvp${event.rsvpLabel ? " event-rsvp-custom" : ""}" href="${event.url}" target="_blank" rel="noreferrer">${event.rsvpLabel || "RSVP"} <span aria-hidden="true">↗</span></a>`
         : `<span class="event-rsvp-pending">Link forthcoming</span>`;
-      return `<tr><td data-label="Location">${location}</td><td data-label="Date"><time datetime="${event.date}">${formatEventDate(event.date)}</time></td><td data-label="Event">${eventName}</td><td data-label="Details">${formatEventDetails(event)}</td><td data-label="RSVP">${rsvp}</td></tr>`;
+      return `<tr><td data-label="Location">${location}</td><td data-label="Date"><span><time datetime="${event.date}">${formatEventDate(event.date)}</time>${event.dateEnd ? ` &amp; <time datetime="${event.dateEnd}">${new Date(`${event.dateEnd}T12:00:00`).getDate()}</time>` : ""}</span></td><td data-label="Event">${eventName}</td><td data-label="Details">${formatEventDetails(event)}</td><td data-label="RSVP">${rsvp}</td></tr>`;
     }).join("");
 
     container.innerHTML = `
