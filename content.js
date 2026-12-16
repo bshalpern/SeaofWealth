@@ -18,7 +18,7 @@ window.SEA_OF_WEALTH = {
   // never in details: the renderer always places time on the final Details line.
   events: [
     { date: "2027-04-08", event: "Beaty Biodiversity Museum at UBC", location: "Vancouver, BC", details: "In Conversation", time: "5-7pm PT", url: "" },
-    { date: "2027-03-12", dateEnd: "2027-03-13", times: ["1-2pm (March 12)", "11:30-12:30 (March 13)"], event: "Tucson Festival of Books", location: "Tucson, AZ", details: "Invited Speaker", url: "" },
+    { date: "2027-03-12", dateEnd: "2027-03-13", times: ["1-2pm MT (March 12)", "11:30-12:30 MT (March 13)"], event: "Tucson Festival of Books", location: "Tucson, AZ", details: "Invited Speaker", url: "" },
     { date: "2027-03-18", event: "Godmothers Bookstore", location: "Summerland, CA", details: "In Conversation", url: "" },
     { date: "2027-04-13", event: "CEC Hub", location: "Santa Barbara, CA", details: "In Conversation", url: "" },
     { date: "2027-04-22", event: "UGA", location: "Athens, GA", details: "Public talk", url: "" },
